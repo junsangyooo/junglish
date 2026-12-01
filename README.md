@@ -299,7 +299,7 @@ cd .. && .venv/bin/python -m pytest -q pipeline/tests   # 71 tests
 ## Deploying
 
 ```bash
-DEPLOY_ENV=~/.secrets.env deploy/sync.sh --build
+deploy/sync.sh --build   # ssh host oracle-instance; override with JUNGLISH_DEPLOY_HOST / JUNGLISH_DEPLOY_PATH
 ```
 
 `sync.sh` rsyncs the repository (without `node_modules`, `data/` or build output) to the server and rebuilds the container. The app listens on `127.0.0.1:3400`; the host nginx in `deploy/nginx.conf.example` terminates TLS and forwards. `data/` is a bind mount, so `progress.db` survives every rebuild, and `deploy/backup.sh` keeps 30 days of snapshots.
